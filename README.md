@@ -14,4 +14,7 @@
 
 ## 手机浏览器版
 
+在线体验：https://sienna-0104-s2.github.io/tuntu-diary/mobile/
+
+
 手机独立本地版的预览入口和 HTTPS 分享说明见 [手机浏览器本地版](diary-mvp/README.md#手机浏览器本地版预览)。手机和电脑账号彼此独立，数据不会自动同步。
