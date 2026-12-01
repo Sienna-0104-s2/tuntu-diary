@@ -125,3 +125,25 @@ body{background:#eef7ff}.sidebar{background:linear-gradient(180deg,#fff6fb 0%,#f
 
 /* 本机账号 */
 .login-shell{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(135deg,#e8f5ff,#fae6f1)}.login-card{width:min(100%,430px);padding:38px;border-radius:28px;background:#fff;box-shadow:0 16px 50px #8eafc02b;color:#526e83}.login-mark{width:68px;height:60px;display:grid;place-items:center;border-radius:20px;background:#ddf1f8}.login-mark .brand-mascot{width:55px;height:46px}.login-eyebrow{font-size:11px;letter-spacing:.16em;color:#91afbd;margin:24px 0 7px}.login-card h1{font-size:25px;margin:0 0 10px}.login-card p{color:#8da4b3;line-height:1.7}.login-card form{display:grid;gap:16px;margin-top:24px}.login-card label{display:grid;gap:7px;color:#65859a;font-weight:700}.login-card input{width:100%;border:1px solid #dceaf0;background:#f8fbfd;border-radius:13px;padding:12px;color:#526e83}.login-card .login-error{color:#ba6b7f;min-height:1.5em;margin:0;font-size:13px}.login-actions{display:flex;gap:10px}.login-actions button{flex:1}.login-card .login-note{font-size:12px;margin:22px 0 0}@media(max-width:480px){.login-card{padding:27px}}
+
+/* 仅编辑时提示可书写的地方，不影响月刊或导出 */
+.diary-paper [data-preview-field][contenteditable=true]{display:block;min-width:0;min-height:2.6em;padding:10px 12px;margin:3px 0;border:1px dashed #9eb9c9;border-radius:9px;background:#edf6fa;color:inherit;cursor:text;transition:border-color .15s,background .15s,box-shadow .15s}
+.diary-paper .journal-title[data-preview-field][contenteditable=true]{min-height:1.8em;font-size:1.35em;line-height:1.45}
+.diary-paper [data-preview-field][contenteditable=true][data-empty=true]::before,.diary-paper .journal-input[contenteditable=true]:empty::before,.diary-paper .journal-title[contenteditable=true]:empty::before{content:attr(data-placeholder);color:#6d8fa1;font-size:14px;font-family:-apple-system,BlinkMacSystemFont,'Microsoft YaHei',sans-serif;font-weight:500;pointer-events:none}
+.diary-paper [data-preview-field][contenteditable=true]:hover{outline:none;border-color:#72a5be;background:#e7f3f8}
+.diary-paper [data-preview-field][contenteditable=true]:focus{outline:none;border:1px solid #7aaec5;background:#f5fbfd;box-shadow:0 0 0 3px #a9d6e64d}
+.diary-paper .custom-decoration[contenteditable=true]{text-decoration:underline dashed #b08da1b3;text-underline-offset:5px;cursor:text}
+.diary-paper .custom-decoration[contenteditable=true]:hover{outline:1px dashed #c08fa5;background:#fff3;outline-offset:3px}
+@media print{.diary-paper [data-preview-field][contenteditable=true]{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important}.diary-paper [data-preview-field][contenteditable=true][data-empty=true]::before{content:none!important}.diary-paper .custom-decoration[contenteditable=true]{text-decoration:none!important}}
+
+/* 可分享链接的手机本地版 */
+.login-card label[hidden]{display:none!important}
+.phone-brand{display:none}
+@media(max-width:700px){
+ .phone-version .main{padding:15px 16px calc(98px + env(safe-area-inset-bottom));background:linear-gradient(155deg,#eaf6ff,#fff0f7 65%,#f9f0fb)}
+ .phone-version .phone-brand{display:flex;align-items:center;justify-content:center;gap:9px;margin:3px 0 13px;color:#825d70;font-size:21px}.phone-version .phone-brand-icon{display:grid;place-items:center;width:42px;height:38px;border-radius:13px;background:#fbe1eb}.phone-version .phone-brand-icon svg{width:38px;height:32px}
+ .phone-version .top{margin-bottom:12px}.phone-version .welcome-bar{justify-content:center;text-align:center;margin:0 0 15px}.phone-version .welcome-date{display:none}.phone-version .welcome-bar h1{font-size:23px;color:#755c6b}.phone-version .welcome-bar p{color:#aa8d9c}.phone-version .welcome-sparkle{display:none}
+ .phone-version .finch-hero{border-radius:24px;background:#fff7fa}.phone-version .finch-hero .scene{height:205px;min-height:205px}.phone-version .finch-hero .hero-copy{padding:15px;background:#fff8fb}.phone-version .finch-hero .hero-tag,.phone-version .finch-hero .hero-copy h2,.phone-version .finch-hero .hero-copy p{display:none}.phone-version .content>.finch-hero .btn{background:#ef98b9;color:#fff;font-size:16px;border-radius:20px;box-shadow:0 4px 0 #db86a8}
+ .phone-version .section{margin-top:25px}.phone-version .section-head h2{font-size:17px}.phone-version .starter-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.phone-version .content>.section .starter-card{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:11px 9px;min-height:93px;border-radius:16px}.phone-version .starter-card .card-icon{width:28px;height:28px;font-size:15px}.phone-version .starter-copy h3{font-size:12px;margin:0}.phone-version .starter-copy p,.phone-version .starter-plus{display:none}
+ .phone-version .preview-section{padding:16px 12px}.phone-version .diary-paper{max-width:100%}.phone-version .bottomnav{background:#fff9fc}.phone-version .bottomnav button{min-width:0}
+}

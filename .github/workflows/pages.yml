@@ -1,0 +1,32 @@
+name: Deploy mobile diary to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Prepare public mobile files
+        run: |
+          mkdir -p public
+          cp diary-mvp/app.js diary-mvp/mobile-local.js diary-mvp/quotes.js diary-mvp/style.css diary-mvp/sw.js diary-mvp/manifest.webmanifest public/
+          cp -R diary-mvp/mobile diary-mvp/assets diary-mvp/vendor public/
+          printf '%s\n' '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=./mobile/"><title>豚兔日记</title></head><body><a href="./mobile/">打开豚兔日记手机版</a></body></html>' > public/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@v4
