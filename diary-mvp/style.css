@@ -147,3 +147,6 @@ body{background:#eef7ff}.sidebar{background:linear-gradient(180deg,#fff6fb 0%,#f
  .phone-version .section{margin-top:25px}.phone-version .section-head h2{font-size:17px}.phone-version .starter-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.phone-version .content>.section .starter-card{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:11px 9px;min-height:93px;border-radius:16px}.phone-version .starter-card .card-icon{width:28px;height:28px;font-size:15px}.phone-version .starter-copy h3{font-size:12px;margin:0}.phone-version .starter-copy p,.phone-version .starter-plus{display:none}
  .phone-version .preview-section{padding:16px 12px}.phone-version .diary-paper{max-width:100%}.phone-version .bottomnav{background:#fff9fc}.phone-version .bottomnav button{min-width:0}
 }
+
+/* 手机写日记：标题说明和操作按钮分行，避免互相挤压 */
+@media(max-width:700px){.editor-pagehead{display:flex;flex-direction:column;align-items:stretch;gap:15px}.editor-pagehead>div:first-child{width:100%}.editor-pagehead .editor-actions{width:100%;justify-content:flex-start;gap:8px}.editor-pagehead #saveStatus{flex-basis:100%}}

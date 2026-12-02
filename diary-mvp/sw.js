@@ -1,4 +1,4 @@
-const CACHE='tuntu-shell-v5';
+const CACHE='tuntu-shell-v6';
 const FILES=['./','./index.html','./style.css','./app.js','./quotes.js','./mobile-local.js','./mobile/','./mobile/index.html','./mobile/manifest.webmanifest','./manifest.webmanifest','./assets/capybara-rabbit-hero.png','./assets/icons/tuntu.svg','./assets/icons/icon-192.png','./assets/icons/icon-512.png','./vendor/webawesome/theme.css','./vendor/webawesome/dialog.js'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES))));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('tuntu-shell-')&&key!==CACHE).map(key=>caches.delete(key))))));
